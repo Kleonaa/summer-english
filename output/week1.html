@@ -1,0 +1,1086 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Summer English Adventure - Week 1</title>
+  <style>
+@page {
+  size: Letter;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #000;
+  background: #ececec;
+}
+
+.page {
+  width: 8.5in;
+  height: 11in;
+  margin: 0 auto 20px;
+  padding: 0.42in 0.52in 0.48in;
+  background: #fff;
+  page-break-after: always;
+  position: relative;
+  overflow: hidden;
+}
+
+.page::before {
+  content: "";
+  position: absolute;
+  right: 0.22in;
+  top: 0.2in;
+  width: 1.25in;
+  height: 1.25in;
+  border-radius: 50%;
+  border: 2px dashed #111;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+header {
+  min-height: 0.78in;
+  position: relative;
+  z-index: 1;
+}
+
+.series {
+  margin: 0 0 4px;
+  font-size: 9.2pt;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #555;
+}
+
+h1 {
+  font-size: 22.5pt;
+  line-height: 1.03;
+  margin: 0 0 6px;
+}
+
+.mission {
+  margin: 0;
+  max-width: 6.4in;
+  font-size: 10.2pt;
+  line-height: 1.25;
+  color: #444;
+}
+
+.magazine-layout {
+  height: 9.18in;
+  display: grid;
+  grid-template-columns: 5.25in 1.92in;
+  grid-template-rows: 4.42in 4.51in;
+  column-gap: 0.2in;
+  row-gap: 0.25in;
+  position: relative;
+  z-index: 1;
+}
+
+.story {
+  grid-column: 1;
+  grid-row: 1;
+  padding: 0 0.06in 0 0.18in;
+  border-left: 5px solid #111;
+  max-width: 5.25in;
+  overflow: hidden;
+}
+
+.story::before {
+  content: "READ";
+  display: inline-block;
+  margin: 0 0 0.05in -0.18in;
+  padding: 0.02in 0.08in;
+  background: #111;
+  color: #fff;
+  font-size: 9pt;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.story p,
+.story h2 {
+  font-size: 10.85pt;
+  line-height: 1.16;
+  margin: 0 0 6px;
+  max-width: none;
+}
+
+.story h2 {
+  font-size: 11.7pt;
+  line-height: 1.2;
+  margin-bottom: 6px;
+  break-after: avoid;
+}
+
+.wow {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+  justify-self: end;
+  width: 1.92in;
+  min-height: 0.98in;
+  padding: 0.1in 0.12in;
+  border: 3px solid #111;
+  transform: rotate(1deg);
+  background: #fff7cc;
+  box-shadow: 0.07in 0.07in 0 #111;
+  z-index: 4;
+}
+
+.wow strong {
+  display: block;
+  font-size: 18pt;
+  line-height: 0.95;
+  margin-bottom: 0.05in;
+}
+
+.wow span {
+  display: block;
+  font-size: 10.4pt;
+  line-height: 1.22;
+  font-weight: 700;
+}
+
+.mini-zone {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  display: grid;
+  gap: 0.1in;
+  padding-bottom: 0.02in;
+}
+
+.creative-zone {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  min-height: 4.51in;
+  position: relative;
+}
+
+.creative-zone::before {
+  content: "";
+  position: absolute;
+  left: -0.1in;
+  right: -0.02in;
+  top: 0;
+  border-top: 2px solid #111;
+  opacity: 0.75;
+}
+
+.activity {
+  position: relative;
+  padding: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.mini-zone .activity + .activity::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -0.055in;
+  border-top: 1.5px dotted #777;
+}
+
+.activity-label {
+  display: inline-block;
+  margin: 0 0 0.04in;
+  font-size: 8.2pt;
+  line-height: 1;
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: 0;
+  color: #555;
+}
+
+.activity h3 {
+  font-size: 13pt;
+  line-height: 1.05;
+  margin: 0 0 0.06in;
+}
+
+.mini-zone .activity h3 {
+  font-size: 12.1pt;
+  margin-bottom: 0.035in;
+}
+
+.creative-zone .activity {
+  height: 100%;
+  padding-top: 0.16in;
+}
+
+.creative-zone.multi-creative {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 0.12in;
+}
+
+.creative-zone.multi-creative .activity {
+  height: auto;
+}
+
+.creative-zone.multi-creative .activity + .activity {
+  border-top: 1.5px dotted #777;
+  padding-top: 0.1in;
+}
+
+.creative-zone.multi-creative .activity-explorer-s-advice h3 {
+  font-size: 15pt;
+  margin-bottom: 0.04in;
+}
+
+.creative-zone.multi-creative .activity-explorer-s-advice p {
+  font-size: 11.5pt;
+  margin-bottom: 0.04in;
+}
+
+.creative-zone.multi-creative .advice-lines {
+  grid-template-columns: 1fr 1fr;
+  gap: 0.18in;
+  margin-top: 0.03in;
+}
+
+.creative-zone.multi-creative .advice-lines div {
+  grid-template-columns: 0.7in 1fr;
+  font-size: 11pt;
+}
+
+.creative-zone.multi-creative .activity-cave-map h3 {
+  font-size: 18pt;
+  margin-bottom: 0.06in;
+}
+
+.creative-zone.multi-creative .activity-cave-map p {
+  font-size: 11.7pt;
+  line-height: 1.18;
+  margin-bottom: 0.04in;
+}
+
+.creative-zone.multi-creative .activity-cave-map .open-draw {
+  height: 1.55in;
+  margin-top: 0.06in;
+}
+
+.creative-zone .activity-label {
+  font-size: 9.5pt;
+  color: #000;
+  border-bottom: 2px solid #111;
+}
+
+.creative-zone .activity h3 {
+  font-size: 21pt;
+  line-height: 1.02;
+  margin-bottom: 0.1in;
+}
+
+.activity p,
+.activity li,
+.activity td,
+.activity th {
+  font-size: 10.2pt;
+  line-height: 1.2;
+}
+
+.mini-zone .activity p,
+.mini-zone .activity li,
+.mini-zone .activity td,
+.mini-zone .activity th {
+  font-size: 9.6pt;
+  line-height: 1.15;
+}
+
+.activity p {
+  margin: 0 0 0.07in;
+}
+
+.mini-zone .activity p {
+  margin-bottom: 0.04in;
+}
+
+.creative-zone .activity p,
+.creative-zone .activity li {
+  font-size: 13.2pt;
+  line-height: 1.28;
+  max-width: 5.15in;
+}
+
+.checkline {
+  display: grid;
+  grid-template-columns: 0.2in 1fr;
+  gap: 0.04in;
+  margin-bottom: 0.07in !important;
+}
+
+.choice {
+  margin-bottom: 0.06in !important;
+}
+
+.write-line,
+.inline-line,
+.evidence-row span:last-child,
+.trading-card span {
+  border-bottom: 1.7px solid #111;
+}
+
+.write-line {
+  width: 100%;
+  height: 0.22in;
+  margin: 0 0 0.08in;
+}
+
+.creative-zone .write-line {
+  width: 5.8in;
+  height: 0.34in;
+  margin-bottom: 0.14in;
+}
+
+.numbered-line {
+  display: grid;
+  grid-template-columns: 0.32in 1fr;
+  gap: 0.08in;
+  align-items: end;
+  width: 5.2in;
+  margin: 0.14in 0 0.18in;
+  font-size: 18pt;
+  line-height: 1;
+}
+
+.numbered-line span:last-child {
+  border-bottom: 2px solid #111;
+  height: 0.34in;
+}
+
+.activity-detective-notes {
+  max-width: 5.35in;
+}
+
+.activity-detective-notes h3 {
+  margin-bottom: 0.14in;
+}
+
+.activity-detective-notes p {
+  max-width: 5.25in !important;
+}
+
+.advice-lines {
+  display: grid;
+  gap: 0.08in;
+  margin-top: 0.06in;
+}
+
+.advice-lines div {
+  display: grid;
+  grid-template-columns: 0.62in 1fr;
+  gap: 0.06in;
+  align-items: end;
+  font-size: 9pt;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.advice-lines span:last-child {
+  height: 0.2in;
+  border-bottom: 1.7px solid #111;
+}
+
+.inline-line {
+  display: inline-block;
+  width: 1.35in;
+  height: 0.16in;
+}
+
+.clues {
+  display: grid;
+  gap: 0.08in;
+}
+
+.clue {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.03in;
+  align-items: end;
+  font-size: 10.8pt;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+.clue span:last-child {
+  border-bottom: 1.7px solid #111;
+  height: 0.2in;
+}
+
+.clues-full {
+  gap: 0.1in;
+}
+
+.clue-full {
+  display: block;
+}
+
+.clue-full strong {
+  display: block;
+  font-size: 10.1pt;
+  line-height: 1.05;
+  margin-bottom: 0.03in;
+}
+
+.clue-full p {
+  font-size: 8.6pt !important;
+  line-height: 1.12 !important;
+  margin-bottom: 0.025in !important;
+}
+
+.clue-full span:last-child {
+  display: block;
+  height: 0.18in;
+}
+
+.open-draw,
+.open-doodle {
+  height: 2.62in;
+  margin-top: 0.12in;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0,
+    transparent 0.42in,
+    rgba(0, 0, 0, 0.10) 0.43in
+  );
+}
+
+.open-doodle {
+  height: 2.05in;
+}
+
+.activity-draw-and-label .open-draw,
+.activity-cave-map .open-draw {
+  background: none;
+}
+
+.tf {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.06in;
+}
+
+.tf th {
+  text-align: left;
+  border-bottom: 1.8px solid #111;
+  padding: 0.04in;
+  font-size: 9.8pt;
+}
+
+.tf th:nth-child(2),
+.tf th:nth-child(3),
+.tf td:nth-child(2),
+.tf td:nth-child(3) {
+  text-align: center;
+  width: 0.24in;
+}
+
+.tf td {
+  padding: 0.04in;
+  border-bottom: 1px solid #bbb;
+  vertical-align: middle;
+  font-size: 9.6pt;
+}
+
+.tf .evidence td {
+  font-size: 8.8pt;
+  padding: 0.03in 0.04in 0.05in;
+}
+
+.tf .evidence span {
+  display: inline-block;
+  width: 1.0in;
+  border-bottom: 1.4px solid #111;
+}
+
+.mini-zone .tf .evidence {
+  display: none;
+}
+
+.mini-zone .tf th,
+.mini-zone .tf td {
+  font-size: 8.4pt;
+  padding: 0.028in;
+}
+
+.creative-zone .tf th {
+  font-size: 12.5pt;
+}
+
+.creative-zone .tf td {
+  font-size: 12.4pt;
+  padding: 0.08in;
+}
+
+.creative-zone .tf .evidence span {
+  width: 5.2in;
+}
+
+.match-grid {
+  display: grid;
+  grid-template-columns: 0.78in 0.24in 0.86in;
+  gap: 0.04in;
+  align-items: center;
+  margin: 0.05in 0 0.08in;
+  font-size: 9pt;
+  line-height: 1.2;
+}
+
+.arrow {
+  text-align: center;
+  font-weight: 800;
+}
+
+.trading-card {
+  width: 6.5in;
+  min-height: 3.0in;
+  display: grid;
+  grid-template-columns: 2.55in 1fr;
+  grid-template-rows: 0.45in 0.99in 0.99in 0.57in;
+  border: 3px solid #111;
+  margin: 0.12in 0 0;
+  transform: rotate(-0.6deg);
+}
+
+.trading-card > div {
+  padding: 0.08in;
+  border: 1.5px solid #111;
+  font-size: 12.5pt;
+}
+
+.card-feature {
+  padding-top: 0.16in !important;
+}
+
+.card-name,
+.card-words {
+  grid-column: 1 / 3;
+}
+
+.card-picture {
+  grid-row: 2 / 4;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  font-weight: 800;
+  background: #f5f5f5;
+}
+
+.trading-card span {
+  display: block;
+  width: 100%;
+  height: 0.28in;
+  margin-top: 0.1in;
+}
+
+.card-feature strong,
+.card-warning strong,
+.card-words strong {
+  display: inline-block;
+  background: #fff;
+  padding-right: 0.05in;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 0.08in;
+}
+
+.card-feature span,
+.card-warning span {
+  margin-top: 0.18in;
+}
+
+.card-words span {
+  display: none;
+}
+
+.bubble-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.42in;
+  text-align: center;
+  margin-top: 0.18in;
+}
+
+.bubble {
+  width: 3.0in;
+  height: 1.35in;
+  border: 2.5px solid #111;
+  border-radius: 22px;
+  margin: 0.12in auto 0;
+  position: relative;
+}
+
+.bubble::after {
+  content: "";
+  position: absolute;
+  left: 0.35in;
+  bottom: -0.23in;
+  width: 0.35in;
+  height: 0.35in;
+  border-left: 2.5px solid #111;
+  border-bottom: 2.5px solid #111;
+  transform: skew(-25deg) rotate(-20deg);
+  background: white;
+}
+
+.comic-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.12in;
+  margin-top: 0.14in;
+}
+
+.comic-grid > div {
+  min-height: 2.85in;
+  border: 2.5px solid #111;
+  padding: 0.1in;
+  font-size: 13pt;
+  background: #fff;
+}
+
+.page-4 .mini-zone,
+.page-5 .mini-zone {
+  gap: 0.07in;
+}
+
+.page-5 .activity p,
+.page-5 .activity td,
+.page-5 .activity th {
+  font-size: 8.25pt;
+  line-height: 1.08;
+}
+
+.page-5 .tf .evidence span {
+  width: 0.9in;
+}
+
+.page-5 .activity h3 {
+  font-size: 10.8pt;
+}
+
+.page-5 .activity-label {
+  font-size: 6.8pt;
+}
+
+.page-5 .wow {
+  margin-top: 1.34in;
+}
+
+.page-3 .open-doodle {
+  height: 1.05in;
+}
+
+@media print {
+  body {
+    background: white;
+  }
+
+  .page {
+    margin: 0;
+  }
+}
+</style>
+</head>
+<body>
+<article class="page page-1">
+  <header>
+    <p class="series">Summer English Adventure</p>
+    <h1>Week 1 Day 01: The Shark in the Shadow Zone</h1>
+    <p class="mission"><strong>Mission Focus:</strong> Adjectives are describing words. They help a reader picture a noun more clearly.</p>
+  </header>
+  <div class="magazine-layout">
+    <section class="story">
+<p>Far below the bright blue waves, the ocean becomes a darker, colder place. This is the shadow zone, where only a little sunlight can squeeze through. A slow, silent shark glides past a rocky cliff. Its grey skin looks smooth, but it is covered in tiny, rough scales that feel like sandpaper.</p>
+<p>This shark is not the biggest hunter in the sea, but it is a clever one. It has wide eyes for spotting faint shapes, a strong tail for sudden turns, and sharp teeth for slippery fish. Around it, strange animals drift like living spaceships. A transparent squid flashes silver. A spiky crab creeps over black stones. A long, pale fish hides inside a narrow crack.</p>
+<p>Scientists who study deep water need bright lamps and careful eyes. In this gloomy world, small details matter. A silver flash might be a fish. A soft shadow might be a fin. A sudden movement might mean dinner, danger, or both.</p>
+<p>The shark does not roar, bark, or make dramatic speeches. It waits. In the deep ocean, patience is powerful. A careless fish swims too close. With one quick twist, the shark darts forward.</p>
+<p>Then the shadow zone becomes calm again. The silent shark disappears into the dark water, leaving only a swirl of tiny bubbles behind.</p>
+</section>
+    <aside class="wow"><strong>WOW!</strong><span>Shark skin can feel rough, almost like sandpaper.</span></aside>
+    <div class="mini-zone">
+      <section class="activity activity-1 activity-shark-scanner">
+  <div class="activity-label">Mini challenge</div>
+  <h3>🔍 Shark Scanner</h3>
+  <p>Find and circle interesting words in the text. Look for words that help you picture the shark, the ocean, or the animals.</p>
+</section>
+<section class="activity activity-2 activity-evidence-hunt">
+  
+  <h3>🕵 FIND THE CLUES</h3>
+  <div class="clues clues-full">
+<div class="clue clue-full"><strong>🦈 Hard to notice</strong><p>Which words show the shark is difficult to see?</p><span></span></div>
+<div class="clue clue-full"><strong>🦈 Good hunter</strong><p>Which words show the shark can hunt well?</p><span></span></div>
+<div class="clue clue-full"><strong>🦈 Strange animals</strong><p>Which words make the deep ocean animals seem unusual?</p><span></span></div>
+</div>
+</section>
+    </div>
+    <div class="creative-zone">
+      <section class="activity activity-3 activity-draw-and-label">
+  <div class="activity-label">Creative activity</div>
+  <h3>🎨 Draw and Label</h3>
+  <p>Draw the shark in the shadow zone.</p>
+<p>Label it with interesting words from the text.</p><div class="open-draw"></div>
+</section>
+    </div>
+  </div>
+</article>
+<article class="page page-2">
+  <header>
+    <p class="series">Summer English Adventure</p>
+    <h1>Week 1 Day 02: Diary of a Whippet Explorer</h1>
+    <p class="mission"><strong>Mission Focus:</strong> Adjectives can describe size, colour, shape, feeling, sound, age, speed, and more.</p>
+  </header>
+  <div class="magazine-layout">
+    <section class="story">
+<p>Dear Diary,</p>
+<p>Today I discovered that being a whippet is a serious scientific job. My human opened the back door, and I shot into the garden like a thin, furry rocket. The morning grass was wet and sparkly. The air smelled fresh, muddy, and suspicious.</p>
+<p>First, I inspected the old flowerpot. Nothing. Then I checked the wobbly fence. Also nothing. Finally, I found it: a tiny square hole under the shed. A brave explorer would investigate. A sensible explorer would ask questions. I am both brave and sensible, so I stuck my long nose inside.</p>
+<p>The hole was dark, dusty, and extremely interesting. Something small rustled. I jumped backwards with a heroic yelp. Was it a mouse? A beetle? A secret robot? My human said, &quot;It&#x27;s probably a leaf,&quot; but humans have very weak detective skills.</p>
+<p>Later, I drew a map of the garden in my head. The shed is dangerous. The grass is excellent. The fence is boring. The flowerpot is innocent for now. Near the path, I found a crunchy twig, a round pebble, and one mysterious feather. I sniffed each clue with my most professional expression.</p>
+<p>Tomorrow I will return with a serious face, fast legs, and possibly a snack.</p>
+<p>Signed,</p>
+<p>Professor Zoom, Garden Investigator</p>
+</section>
+    <aside class="wow"><strong>WOW!</strong><span>Whippets are built for speed, but many also love a very serious nap.</span></aside>
+    <div class="mini-zone">
+      <section class="activity activity-1 activity-mood-meter">
+  <div class="activity-label">Mini challenge</div>
+  <h3>⚡ Mood Meter</h3>
+  <p>Find one adjective that makes you think about...</p>
+<p class="checkline"><span>□</span>speed</p>
+<p class="checkline"><span>□</span>sound</p>
+<p class="checkline"><span>□</span>size</p>
+<p class="checkline"><span>□</span>feelings</p>
+<p class="checkline"><span>□</span>age</p>
+</section>
+<section class="activity activity-2 activity-evidence-hunt">
+  
+  <h3>🕵 FIND THE CLUES</h3>
+  <div class="clues clues-full">
+<div class="clue clue-full"><strong>🐾 Human detectives?</strong><p>Which words tell you that humans are not very good detectives?</p><span></span></div>
+<div class="clue clue-full"><strong>🐾 The hole</strong><p>Which words make the hole seem mysterious?</p><span></span></div>
+<div class="clue clue-full"><strong>🐾 Tomorrow</strong><p>Which words show that Professor Zoom will return?</p><span></span></div>
+</div>
+</section>
+    </div>
+    <div class="creative-zone">
+      <section class="activity activity-3 activity-detective-notes">
+  <div class="activity-label">Creative activity</div>
+  <h3>✏ Detective Notes</h3>
+  <p>Write a few sentences from the point of view of another animal investigating the garden. It could be a cat, beetle, shark in a puddle, robot dog, or anything else.</p>
+<div class="numbered-line"><span>1.</span><span></span></div>
+<div class="numbered-line"><span>2.</span><span></span></div>
+<div class="numbered-line"><span>3.</span><span></span></div>
+</section>
+    </div>
+  </div>
+</article>
+<article class="page page-3">
+  <header>
+    <p class="series">Summer English Adventure</p>
+    <h1>Week 1 Day 03: The Lava Base Problem</h1>
+    <p class="mission"><strong>Mission Focus:</strong> Adjectives can make a place feel real, dangerous, funny, or mysterious.</p>
+  </header>
+  <div class="magazine-layout">
+    <section class="story">
+<h2 class="story-subtitle">Field Report from Blocky Volcano Island</h2>
+<p>At lunchtime, Max built a secret base inside a volcano. This was either a brilliant idea or a terrible one. The entrance was hidden behind a jagged black wall, and the floor was made from smooth grey stone. A narrow bridge crossed a bubbling lava lake. It looked dramatic, but it was not very safe for visitors with clumsy feet.</p>
+<p>Inside the base, Max added a tiny bedroom, a shiny treasure room, and a serious meeting table for important plans. Then he heard a strange sound: <em>clink, clink, clonk</em>. Something was moving near the storage chest.</p>
+<p>Max turned around. A small robot stood in the doorway. It had square metal legs, a cracked glass eye, and a worried face on its screen.</p>
+<p>&quot;This base has problems,&quot; beeped the robot. &quot;The bridge is wobbly, the ceiling is smoky, and your emergency biscuit cupboard is empty.&quot;</p>
+<p>Max stared at the robot. &quot;You found the biscuit cupboard?&quot;</p>
+<p>&quot;Yes,&quot; said the robot. &quot;That is the most serious problem.&quot;</p>
+<p>Outside, the volcano rumbled. Inside, Max looked at his dangerous, smoky, biscuit-free base and decided the robot might be useful after all.</p>
+</section>
+    <aside class="wow"><strong>WOW!</strong><span>Lava is melted rock from deep inside Earth.</span></aside>
+    <div class="mini-zone">
+      <section class="activity activity-1 activity-word-detector">
+  <div class="activity-label">Mini challenge</div>
+  <h3>🔎 Word Detector</h3>
+  <p>Find interesting words that describe:</p>
+<p class="checkline"><span>□</span>the volcano base</p>
+<p class="checkline"><span>□</span>the robot</p>
+<p class="checkline"><span>□</span>something dangerous</p>
+<p class="checkline"><span>□</span>something funny</p>
+</section>
+<section class="activity activity-2 activity-evidence-hunt">
+  
+  <h3>🕵 FIND THE CLUES</h3>
+  <div class="clues clues-full">
+<div class="clue clue-full"><strong>🌋 Not safe</strong><p>Which words show the base is dangerous?</p><span></span></div>
+<div class="clue clue-full"><strong>🤖 Problem spotted</strong><p>Which words show the robot notices problems?</p><span></span></div>
+<div class="clue clue-full"><strong>😄 Funny bit</strong><p>Which words made you laugh or smile?</p><span></span></div>
+</div>
+</section>
+    </div>
+    <div class="creative-zone">
+      <section class="activity activity-3 activity-invent-a-creature">
+  <div class="activity-label">Creative activity</div>
+  <h3>✨ Invent a Creature</h3>
+  <p>Invent a creature that could live near the lava base.</p>
+<p>Give it a name. Add notes about what it looks like, where it hides, and what makes it unusual.</p>
+<p>Name: <span class="inline-line"></span></p>
+<p>Looks like: <span class="inline-line"></span></p>
+<p>Hides in: <span class="inline-line"></span></p>
+<p>Unusual thing: <span class="inline-line"></span></p>
+<div class="write-line"></div><div class="open-doodle"></div>
+</section>
+    </div>
+  </div>
+</article>
+<article class="page page-4">
+  <header>
+    <p class="series">Summer English Adventure</p>
+    <h1>Week 1 Day 04: Interview with a Moon Robot</h1>
+    <p class="mission"><strong>Mission Focus:</strong> Some adjectives make a sentence much clearer. Strong describing words help readers see, hear, or feel what is happening.</p>
+  </header>
+  <div class="magazine-layout">
+    <section class="story">
+<h2 class="story-subtitle">Space News Junior: Moon Base Interview</h2>
+<p>Reporter: Today we are speaking to Unit B-17, the first biscuit robot to visit the Moon. Unit B-17, what is the Moon like?</p>
+<p>Robot: Quiet. Dusty. Extremely inconvenient for biscuits.</p>
+<p>Reporter: Why inconvenient?</p>
+<p>Robot: The ground is covered in soft grey dust. My wheels leave twisty tracks everywhere. Also, biscuits float away in low gravity. A round biscuit becomes a dangerous flying snack.</p>
+<p>Reporter: What did you see outside the moon base?</p>
+<p>Robot: A dark sky, bright stars, and a huge blue Earth. The craters looked deep and shadowy. Some rocks were smooth. Others were sharp and crumbly. I found one rock that looked exactly like a burnt potato.</p>
+<p>Reporter: Was the mission scary?</p>
+<p>Robot: A little. The silent craters made me nervous, and my shiny helmet kept fogging up. But the astronauts were kind, the base was warm, and the emergency biscuit cupboard was full.</p>
+<p>Reporter: Final question. Would you go back?</p>
+<p>Robot: Yes, but I would pack stronger tape, warmer socks, and heavier biscuits.</p>
+</section>
+    <aside class="wow"><strong>WOW!</strong><span>On the Moon, footprints can last for ages because there is no wind or rain.</span></aside>
+    <div class="mini-zone">
+      <section class="activity activity-1 activity-space-word-hunt">
+  <div class="activity-label">Mini challenge</div>
+  <h3>🚀 Space Word Hunt</h3>
+  <p>Find words that describe:</p>
+<p class="checkline"><span>□</span>the Moon ground</p>
+<p class="checkline"><span>□</span>the sky</p>
+<p class="checkline"><span>□</span>the rocks</p>
+<p class="checkline"><span>□</span>how the robot feels</p>
+</section>
+<section class="activity activity-2 activity-stronger-picture">
+  <div class="activity-label">Discovery</div>
+  <h3>⭐ Stronger Picture</h3>
+  <p>Tick the sentence that paints a stronger picture.</p>
+<p class="choice">A □ The Moon was strange.</p>
+<p class="choice">B □ The ground is covered in soft grey dust.</p>
+<p>Why is it stronger? Talk about it, or jot one word here:</p>
+<div class="write-line"></div>
+<p class="choice">A □ The rocks looked strange.</p>
+<p class="choice">B □ Others were sharp and crumbly.</p>
+<p>Why is it stronger? Talk about it, or jot one word here:</p>
+<div class="write-line"></div>
+</section>
+    </div>
+    <div class="creative-zone">
+      <section class="activity activity-3 activity-speech-bubbles">
+  <div class="activity-label">Creative activity</div>
+  <h3>💬 Speech Bubbles</h3>
+  <p>Draw two speech bubbles.</p>
+<p>One is for the biscuit robot. One is for an astronaut who has just seen a flying biscuit.</p><div class="bubble-row">
+  <div><strong>Robot</strong><div class="bubble"></div></div>
+  <div><strong>Astronaut</strong><div class="bubble"></div></div>
+</div>
+</section>
+    </div>
+  </div>
+</article>
+<article class="page page-5">
+  <header>
+    <p class="series">Summer English Adventure</p>
+    <h1>Week 1 Day 05: How to Explore a Dinosaur Cave</h1>
+    <p class="mission"><strong>Mission Focus:</strong> Adjectives can make instructions clearer. They can warn you about size, shape, danger, and direction.</p>
+  </header>
+  <div class="magazine-layout">
+    <section class="story">
+<h2 class="story-subtitle">Explorer Instructions: Dinosaur Cave</h2>
+<p>Before you enter the cave, check your bag. You need a bright torch, a strong helmet, a full water bottle, and a quiet voice. The cave is home to sleepy bats, slippery stones, and one extremely grumpy dinosaur skeleton.</p>
+<p>Step carefully through the narrow entrance. The first tunnel is low and damp, so tall explorers must duck. On the left wall, you will see scratchy marks from ancient claws. Do not touch them with muddy fingers. Scientists like clean evidence.</p>
+<p>Next, follow the cold breeze to the echo chamber. This round room makes every sound enormous. A small cough becomes a thunderous roar. A tiny whisper becomes a ghostly hiss. If Professor Zoom visits, keep him away from this room. He will definitely bark at his own echo.</p>
+<p>At the back of the cave, you will find the fossil shelf. The bones are old, curved, and delicate. Look closely at the long tail bones and the huge tooth. Then leave quietly, before the bats decide you are the most annoying visitor in history.</p>
+</section>
+    <aside class="wow"><strong>WOW!</strong><span>Echoes can make tiny sounds seem enormous.</span></aside>
+    <div class="mini-zone">
+      <section class="activity activity-1 activity-explorer-checklist">
+  <div class="activity-label">Mini challenge</div>
+  <h3>✅ Explorer Checklist</h3>
+  <p>Find words that help an explorer stay safe.</p>
+<p class="checkline"><span>□</span>a word about size</p>
+<p class="checkline"><span>□</span>a word about touch or texture</p>
+<p class="checkline"><span>□</span>a word about sound</p>
+<p class="checkline"><span>□</span>a word that warns you to be careful</p>
+</section>
+<section class="activity activity-2 activity-true-or-false">
+  <div class="activity-label">Discovery</div>
+  <h3>☑ True or False?</h3>
+  <p>Write T or F. Underline the part of the text that helped you.</p>
+<table class="tf"><thead><tr><th>Statement</th><th>T</th><th>F</th></tr></thead><tbody>
+<tr><td>The cave entrance is wide and easy.</td><td>□</td><td>□</td></tr><tr class="evidence"><td colspan="3">Evidence: <span></span></td></tr>
+<tr><td>The echo chamber changes sounds.</td><td>□</td><td>□</td></tr><tr class="evidence"><td colspan="3">Evidence: <span></span></td></tr>
+<tr><td>The fossil bones should be handled roughly.</td><td>□</td><td>□</td></tr><tr class="evidence"><td colspan="3">Evidence: <span></span></td></tr>
+<tr><td>Professor Zoom would probably be calm in the echo chamber.</td><td>□</td><td>□</td></tr><tr class="evidence"><td colspan="3">Evidence: <span></span></td></tr>
+</tbody></table>
+</section>
+    </div>
+    <div class="creative-zone multi-creative">
+      <section class="activity activity-3 activity-explorer-s-advice">
+  <div class="activity-label">Tiny challenge</div>
+  <h3>! Explorer&#x27;s Advice</h3>
+  <p>Complete one warning.</p><div class="advice-lines">
+  <div><span>Never</span><span></span></div>
+  <div><span>because</span><span></span></div>
+</div>
+</section>
+<section class="activity activity-4 activity-cave-map">
+  <div class="activity-label">Creative activity</div>
+  <h3>🗺 Cave Map</h3>
+  <p>Draw a simple map of the dinosaur cave.</p>
+<p>Label the entrance, echo chamber, fossil shelf, and one dangerous or interesting place.</p><div class="open-draw"></div>
+</section>
+    </div>
+  </div>
+</article>
+<article class="page page-6">
+  <header>
+    <p class="series">Summer English Adventure</p>
+    <h1>Week 1 Day 06: Letter from the Weird Animal Hotel</h1>
+    <p class="mission"><strong>Mission Focus:</strong> Adjectives can help readers compare things and notice what makes something unusual.</p>
+  </header>
+  <div class="magazine-layout">
+    <section class="story">
+<p>Dear Guest,</p>
+<p>Welcome to the Weird Animal Hotel, the only hotel built for guests with claws, beaks, tentacles, hooves, and mysterious flippers.</p>
+<p>Your room is ready. If you are a penguin, please enjoy the cold pool and the slippery breakfast counter. If you are an octopus, your room has eight soft pillows and a private tank with salty water. If you are a bat, we have prepared a dark ceiling corner and a silent midnight snack.</p>
+<p>Please do not worry about the noisy hallway. That is just the tiny elephant shrew rushing to lunch. It has quick feet, a pointy nose, and a serious expression. Please also ignore the hairy frog in Room 9. It looks grumpy, but it is only thinking about soup.</p>
+<p>At sunset, all guests are invited to the grand lounge. The lounge has tall windows, scratchy rugs, and a glittery sign that says: NO EATING OTHER GUESTS. Last week, the sign was smaller. That was a mistake.</p>
+<p>We hope your stay is strange, comfortable, and only slightly alarming.</p>
+<p>From,</p>
+<p>The Manager</p>
+</section>
+    <aside class="wow"><strong>WOW!</strong><span>Elephant shrews are small mammals with quick feet and pointy noses.</span></aside>
+    <div class="mini-zone">
+      <section class="activity activity-1 activity-guest-finder">
+  <div class="activity-label">Mini challenge</div>
+  <h3>🔍 Guest Finder</h3>
+  <p>Find words that show:</p>
+<p class="checkline"><span>□</span>comfort</p>
+<p class="checkline"><span>□</span>movement</p>
+<p class="checkline"><span>□</span>shape</p>
+<p class="checkline"><span>□</span>mood</p>
+<p class="checkline"><span>□</span>something strange</p>
+</section>
+<section class="activity activity-2 activity-best-room">
+  <div class="activity-label">Discovery</div>
+  <h3>🏨 Best Room</h3>
+  <p>Choose the best room for each guest. Draw a line.</p>
+<div class="match-grid">
+<span>penguin</span><span class='arrow'>→</span><span>dark ceiling corner</span>
+<span>octopus</span><span class='arrow'>→</span><span>cold pool</span>
+<span>bat</span><span class='arrow'>→</span><span>private salty tank</span>
+</div>
+<p>Which hotel rule seems most important? Underline it in the letter.</p>
+</section>
+    </div>
+    <div class="creative-zone">
+      <section class="activity activity-3 activity-fact-card">
+  <div class="activity-label">Creative activity</div>
+  <h3>★ Fact Card</h3>
+  <p>Make a fact card for one guest at the Weird Animal Hotel.</p>
+<div class="trading-card">
+  <div class="card-name">Name: <span></span></div>
+  <div class="card-picture">Picture</div>
+  <div class="card-feature"><strong>Special feature</strong><span></span></div>
+  <div class="card-warning"><strong>Warning</strong><span></span></div>
+  <div class="card-words"><strong>Interesting words</strong><span></span></div>
+</div>
+</section>
+    </div>
+  </div>
+</article>
+<article class="page page-7">
+  <header>
+    <p class="series">Summer English Adventure</p>
+    <h1>Week 1 Day 07: Professor Zoom&#x27;s Adjective Awards</h1>
+    <p class="mission"><strong>Mission Focus:</strong> Adjectives can change the mood of a sentence. They can make something sound scary, funny, peaceful, fast, tiny, huge, or strange.</p>
+  </header>
+  <div class="magazine-layout">
+    <section class="story">
+<p>Professor Zoom trotted into the garden wearing a paper medal and a very important expression. Today was the first Adjective Awards.</p>
+<p>On the table sat four finalists: a cracked robot helmet, a muddy tennis ball, a shiny beetle shell, and a suspicious feather from the path. The biscuit robot stood beside them with a clipboard.</p>
+<p>&quot;Award one,&quot; announced Professor Zoom. &quot;Most dramatic object.&quot;</p>
+<p>The robot pointed to the helmet. &quot;Cracked is a useful word. It tells us something happened.&quot;</p>
+<p>&quot;Excellent,&quot; said Professor Zoom. &quot;Award two: most disgusting object.&quot;</p>
+<p>They both stared at the tennis ball. It was damp, hairy, and probably older than the garden shed.</p>
+<p>&quot;Award three: most mysterious object.&quot;</p>
+<p>The feather won. It was small, pale, and bent at one end. Professor Zoom sniffed it carefully, then sneezed into the award list.</p>
+<p>The beetle shell won the final prize for most beautiful object. It was dark, shiny, and smooth, like a tiny piece of night.</p>
+<p>&quot;This has been a serious ceremony,&quot; said Professor Zoom.</p>
+<p>&quot;You ate the prize biscuits,&quot; said the robot.</p>
+<p>&quot;A tragic misunderstanding,&quot; said Professor Zoom.</p>
+</section>
+    <aside class="wow"><strong>WOW!</strong><span>One strong adjective can change the whole mood of a sentence.</span></aside>
+    <div class="mini-zone">
+      <section class="activity activity-1 activity-award-words">
+  <div class="activity-label">Mini challenge</div>
+  <h3>🏅 Award Words</h3>
+  <p>Choose interesting words from the text for each award.</p>
+<p>Most dramatic: <span class="inline-line"></span></p>
+<p>Most disgusting: <span class="inline-line"></span></p>
+<p>Most mysterious: <span class="inline-line"></span></p>
+<p>Most beautiful: <span class="inline-line"></span></p>
+</section>
+<section class="activity activity-2 activity-pick-the-winner">
+  <div class="activity-label">Discovery</div>
+  <h3>⭐ Pick the Winner</h3>
+  <p>Which sentence paints a stronger picture?</p>
+<p class="choice">A □ The tennis ball was old.</p>
+<p class="choice">B □ It was damp, hairy, and probably older than the garden shed.</p>
+<p class="choice">A □ The beetle shell was nice.</p>
+<p class="choice">B □ It was dark, shiny, and smooth, like a tiny piece of night.</p>
+<p>Choose your favourite sentence from the whole page. Underline it.</p>
+</section>
+    </div>
+    <div class="creative-zone">
+      <section class="activity activity-3 activity-comic-strip">
+  <div class="activity-label">Creative activity</div>
+  <h3>🎨 Comic Strip</h3>
+  <p>Make a comic strip of the prize biscuit disaster.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="comic-grid">
+  <div><strong>Beginning</strong></div>
+  <div><strong>Middle</strong></div>
+  <div><strong>End</strong></div>
+</div>
+</section>
+    </div>
+  </div>
+</article>
+</body>
+</html>
