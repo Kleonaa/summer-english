@@ -58,7 +58,7 @@ ____________________________________________________________
 
 🐾 Tomorrow
 
-Which words show that Professor Zoom will return?
+Which words show Professor Zoom has a plan for tomorrow?
 
 ____________________________________________________________
 

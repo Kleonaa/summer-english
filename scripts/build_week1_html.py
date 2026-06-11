@@ -115,7 +115,7 @@ def line_html(text):
         return '<div class="write-line"></div>'
     numbered_blank = re.match(r"^(\d+\.)\s+_{5,}$", text)
     if numbered_blank:
-        return f'<div class="numbered-line"><span>{numbered_blank.group(1)}</span><span></span></div>'
+        return '<div class="numbered-line"><span></span></div>'
     if "____" in text:
         safe = html.escape(text)
         safe = re.sub(r"_{5,}", '<span class="inline-line"></span>', safe)
@@ -661,17 +661,12 @@ h1 {
 }
 
 .numbered-line {
-  display: grid;
-  grid-template-columns: 0.32in 1fr;
-  gap: 0.08in;
-  align-items: end;
   width: 5.2in;
   margin: 0.14in 0 0.18in;
-  font-size: 18pt;
-  line-height: 1;
 }
 
-.numbered-line span:last-child {
+.numbered-line span {
+  display: block;
   border-bottom: 2px solid #111;
   height: 0.34in;
 }
@@ -878,6 +873,19 @@ h1 {
 
 .card-feature {
   padding-top: 0.16in !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-feature::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0.14in;
+  height: 0.28in;
+  background: #fff;
+  z-index: 0;
 }
 
 .card-name,
@@ -915,6 +923,13 @@ h1 {
 .card-feature span,
 .card-warning span {
   margin-top: 0.18in;
+}
+
+.card-feature strong {
+  display: block;
+  width: 100%;
+  margin-left: -0.03in;
+  padding-left: 0.06in;
 }
 
 .card-words span {
@@ -971,6 +986,10 @@ h1 {
   gap: 0.07in;
 }
 
+.page-5 .magazine-layout {
+  grid-template-rows: 3.9in 5.03in;
+}
+
 .page-5 .activity p,
 .page-5 .activity td,
 .page-5 .activity th {
@@ -992,6 +1011,10 @@ h1 {
 
 .page-5 .wow {
   margin-top: 1.34in;
+}
+
+.page-5 .creative-zone.multi-creative .activity-cave-map .open-draw {
+  height: 2.05in;
 }
 
 .page-3 .open-doodle {

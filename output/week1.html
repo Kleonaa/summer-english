@@ -344,17 +344,12 @@ h1 {
 }
 
 .numbered-line {
-  display: grid;
-  grid-template-columns: 0.32in 1fr;
-  gap: 0.08in;
-  align-items: end;
   width: 5.2in;
   margin: 0.14in 0 0.18in;
-  font-size: 18pt;
-  line-height: 1;
 }
 
-.numbered-line span:last-child {
+.numbered-line span {
+  display: block;
   border-bottom: 2px solid #111;
   height: 0.34in;
 }
@@ -561,6 +556,19 @@ h1 {
 
 .card-feature {
   padding-top: 0.16in !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-feature::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0.14in;
+  height: 0.28in;
+  background: #fff;
+  z-index: 0;
 }
 
 .card-name,
@@ -598,6 +606,13 @@ h1 {
 .card-feature span,
 .card-warning span {
   margin-top: 0.18in;
+}
+
+.card-feature strong {
+  display: block;
+  width: 100%;
+  margin-left: -0.03in;
+  padding-left: 0.06in;
 }
 
 .card-words span {
@@ -654,6 +669,10 @@ h1 {
   gap: 0.07in;
 }
 
+.page-5 .magazine-layout {
+  grid-template-rows: 3.9in 5.03in;
+}
+
 .page-5 .activity p,
 .page-5 .activity td,
 .page-5 .activity th {
@@ -675,6 +694,10 @@ h1 {
 
 .page-5 .wow {
   margin-top: 1.34in;
+}
+
+.page-5 .creative-zone.multi-creative .activity-cave-map .open-draw {
+  height: 2.05in;
 }
 
 .page-3 .open-doodle {
@@ -769,7 +792,7 @@ h1 {
   <div class="clues clues-full">
 <div class="clue clue-full"><strong>🐾 Human detectives?</strong><p>Which words tell you that humans are not very good detectives?</p><span></span></div>
 <div class="clue clue-full"><strong>🐾 The hole</strong><p>Which words make the hole seem mysterious?</p><span></span></div>
-<div class="clue clue-full"><strong>🐾 Tomorrow</strong><p>Which words show that Professor Zoom will return?</p><span></span></div>
+<div class="clue clue-full"><strong>🐾 Tomorrow</strong><p>Which words show Professor Zoom has a plan for tomorrow?</p><span></span></div>
 </div>
 </section>
     </div>
@@ -778,9 +801,9 @@ h1 {
   <div class="activity-label">Creative activity</div>
   <h3>✏ Detective Notes</h3>
   <p>Write a few sentences from the point of view of another animal investigating the garden. It could be a cat, beetle, shark in a puddle, robot dog, or anything else.</p>
-<div class="numbered-line"><span>1.</span><span></span></div>
-<div class="numbered-line"><span>2.</span><span></span></div>
-<div class="numbered-line"><span>3.</span><span></span></div>
+<div class="numbered-line"><span></span></div>
+<div class="numbered-line"><span></span></div>
+<div class="numbered-line"><span></span></div>
 </section>
     </div>
   </div>
@@ -818,7 +841,7 @@ h1 {
   <h3>🕵 FIND THE CLUES</h3>
   <div class="clues clues-full">
 <div class="clue clue-full"><strong>🌋 Not safe</strong><p>Which words show the base is dangerous?</p><span></span></div>
-<div class="clue clue-full"><strong>🤖 Problem spotted</strong><p>Which words show the robot notices problems?</p><span></span></div>
+<div class="clue clue-full"><strong>🤖 Problem spotted</strong><p>Which words show what is wrong with the base?</p><span></span></div>
 <div class="clue clue-full"><strong>😄 Funny bit</strong><p>Which words made you laugh or smile?</p><span></span></div>
 </div>
 </section>

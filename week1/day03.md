@@ -50,7 +50,7 @@ ____________________________________________________________
 
 🤖 Problem spotted
 
-Which words show the robot notices problems?
+Which words show what is wrong with the base?
 
 ____________________________________________________________
 
